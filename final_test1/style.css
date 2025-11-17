@@ -1,0 +1,199 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #2d3436;
+    color: #dfe6e9;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 800px;
+}
+
+h1 {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.question-card {
+    background-color: #454e56;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #636e72;
+}
+
+.question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.question-number {
+    background-color: #0984e3;
+    color: #ffffff;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    flex-shrink: 0;
+}
+
+.question-text {
+    font-size: 1.2em;
+    font-weight: 500;
+    flex-grow: 1;
+    line-height: 1.5;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option {
+    padding: 15px;
+    border: 1px solid #636e72;
+    background-color: #2d3436;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.option:hover {
+    background-color: #636e72;
+    border-color: #74b9ff;
+}
+
+.option-letter {
+    font-weight: bold;
+    background-color: #454e56;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.option-text {
+    flex-grow: 1;
+    min-width: 0; /* Fix for flexbox overflow */
+}
+
+.option.selected {
+    background-color: #0984e3;
+    border-color: #74b9ff;
+}
+
+.explanation {
+    display: none !important; /* Ensure explanation is always hidden */
+}
+
+/* Animation */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-down {
+    animation: slideDown 0.5s ease-out;
+}
+
+/* Responsive styles for code and text */
+pre, code {
+    white-space: pre-wrap;       /* CSS3 */
+    white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
+    white-space: -pre-wrap;      /* Opera 4-6 */
+    white-space: -o-pre-wrap;    /* Opera 7 */
+    word-wrap: break-word;       /* Internet Explorer 5.5+ */
+    overflow-wrap: break-word;
+    background-color: #212629;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-family: "Fira Code", Menlo, Monaco, "Courier New", monospace;
+}
+
+pre {
+    padding: 1em;
+}
+
+.question-text pre, .option-text pre {
+    background-color: #212629;
+    border: 1px solid #636e72;
+}
+
+.question-text, .option-text, .explanation {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+#navigation-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#next-btn, #restart-btn {
+    padding: 12px 35px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: linear-gradient(145deg, #0a90f0, #0878c8);
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+    letter-spacing: 0.5px;
+}
+
+#next-btn:disabled {
+    background: #485460;
+    cursor: not-allowed;
+    box-shadow: none;
+    color: #b0bec5;
+}
+
+#next-btn:hover:not(:disabled), #restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+    background: linear-gradient(145deg, #0b9cff, #0984e3);
+}
+
+#results-container {
+    text-align: center;
+    background-color: #454e56;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+#score-text {
+    font-size: 1.2em;
+}
+
+#percentage-text {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #74b9ff;
+}

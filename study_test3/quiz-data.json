@@ -1,0 +1,1202 @@
+[
+    {
+        "number": "1",
+        "question": "Which language is recommended for writing templates in AEM?",
+        "options": {
+            "a": "JSP",
+            "b": "HTL (Sightly)",
+            "c": "Freemarker",
+            "d": "Mustache"
+        },
+        "correctAnswer": "* b) HTL (Sightly)",
+        "explanation": "* HTL is Adobe’s recommended templating language because it is secure and easier to maintain compared to JSP."
+    },
+    {
+        "number": "2",
+        "question": "Which node type is most commonly used to store flexible, unstructured content in JCR?",
+        "options": {
+            "a": "nt:file",
+            "b": "cq:Page",
+            "c": "nt:unstructured",
+            "d": "sling:resource"
+        },
+        "correctAnswer": "* c) nt:unstructured",
+        "explanation": "* The `nt:unstructured` node type allows storage of arbitrary properties and is widely used for content in AEM."
+    },
+    {
+        "number": "3",
+        "question": "What is the purpose of the `sling:resourceSuperType` property?",
+        "options": {
+            "a": "To define allowed components in a template",
+            "b": "To extend functionality from another component",
+            "c": "To mark a component as editable",
+            "d": "To enable caching in dispatcher"
+        },
+        "correctAnswer": "* b) To extend functionality from another component",
+        "explanation": "* Component inheritance in AEM is achieved using `sling:resourceSuperType`."
+    },
+    {
+        "number": "4",
+        "question": "In AEM, where are Editable Templates stored?",
+        "options": {
+            "a": "/apps/project/templates",
+            "b": "/content/project/templates",
+            "c": "/conf/project/settings/wcm/templates",
+            "d": "/etc/designs/project/templates"
+        },
+        "correctAnswer": "* c) /conf/project/settings/wcm/templates",
+        "explanation": "* Editable templates are stored in `/conf` to support configuration-based template management."
+    },
+    {
+        "number": "5",
+        "question": "What is the role of the Dispatcher in AEM architecture?",
+        "options": {
+            "a": "Store workflow models",
+            "b": "Manage user permissions",
+            "c": "Cache and filter HTTP requests",
+            "d": "Compile HTL scripts"
+        },
+        "correctAnswer": "* c) Cache and filter HTTP requests",
+        "explanation": "* The Dispatcher acts as a caching and load balancing tool to improve performance and security."
+    },
+    {
+        "number": "6",
+        "question": "Which of the following query languages are supported by AEM for JCR queries?",
+        "options": {
+            "a": "SQL and PL/SQL",
+            "b": "XPath and JCR-SQL2",
+            "c": "GraphQL and SPARQL",
+            "d": "MySQL and MongoDB"
+        },
+        "correctAnswer": "* b) XPath and JCR-SQL2",
+        "explanation": "* AEM supports JCR-compliant query languages: XPath and JCR-SQL2."
+    },
+    {
+        "number": "7",
+        "question": "In AEM as a Cloud Service, which runmode is unique compared to On-Premise installations?",
+        "options": {
+            "a": "author",
+            "b": "publish",
+            "c": "preview",
+            "d": "dispatcher"
+        },
+        "correctAnswer": "* c) preview",
+        "explanation": "* The **preview** runmode exists only in AEM as a Cloud Service for content validation before publishing."
+    },
+    {
+        "number": "8",
+        "question": "What is an Experience Fragment (XF) primarily used for?",
+        "options": {
+            "a": "Headless structured content",
+            "b": "Reusable blocks with layout and design",
+            "c": "DAM metadata storage",
+            "d": "Workflow launchers"
+        },
+        "correctAnswer": "* b) Reusable blocks with layout and design",
+        "explanation": "* Experience Fragments combine content and layout to be reused across pages and channels."
+    },
+    {
+        "number": "9",
+        "question": "Which tool is commonly used to analyze and debug JCR queries in AEM?",
+        "options": {
+            "a": "CRXDE Lite",
+            "b": "QueryBuilder Debugger",
+            "c": "Felix Console",
+            "d": "Workflow Console"
+        },
+        "correctAnswer": "* b) QueryBuilder Debugger",
+        "explanation": "* The QueryBuilder Debugger provides insights on query execution and indexing."
+    },
+    {
+        "number": "10",
+        "question": "Which best practice should be followed when configuring logs in AEM?",
+        "options": {
+            "a": "Use DEBUG for all loggers in production",
+            "b": "Keep log level at INFO, and enable DEBUG only for troubleshooting",
+            "c": "Disable error.log for performance",
+            "d": "Store logs in /content for easy access"
+        },
+        "correctAnswer": "* b) Keep log level at INFO, and enable DEBUG only for troubleshooting",
+        "explanation": "* INFO is the default log level in production; DEBUG should only be used temporarily."
+    },
+    {
+        "number": "11",
+        "question": "What is the main purpose of Sling Models in AEM?",
+        "options": {
+            "a": "To define dispatcher rules",
+            "b": "To map Java objects to resources and requests",
+            "c": "To create client libraries",
+            "d": "To manage workflow launchers"
+        },
+        "correctAnswer": "* b) To map Java objects to resources and requests",
+        "explanation": "* Sling Models make it easier to bind Java code with AEM resources."
+    },
+    {
+        "number": "12",
+        "question": "Which annotation declares a Sling Model in AEM?",
+        "options": {
+            "a": "@Component",
+            "b": "@Model",
+            "c": "@Inject",
+            "d": "@Service"
+        },
+        "correctAnswer": "* b) @Model",
+        "explanation": "* `@Model` marks a Java class as a Sling Model."
+    },
+    {
+        "number": "13",
+        "question": "Which file extension is used for HTL scripts?",
+        "options": {
+            "a": ".html",
+            "b": ".jsp",
+            "c": ".sightly",
+            "d": ".htl"
+        },
+        "correctAnswer": "* a) .html",
+        "explanation": "* HTL files always use the `.html` extension."
+    },
+    {
+        "number": "14",
+        "question": "In a dialog definition, how do you define a text field?",
+        "options": {
+            "a": "sling:resourceType = granite/ui/components/coral/foundation/form/textfield",
+            "b": "cq:Dialog = textfield",
+            "c": "sling:resourceSuperType = textfield",
+            "d": "cq:Page = input"
+        },
+        "correctAnswer": "* a) sling:resourceType = granite/ui/components/coral/foundation/form/textfield",
+        "explanation": "* Granite UI form components are used to build dialogs, including textfields."
+    },
+    {
+        "number": "15",
+        "question": "Which file defines the dispatcher configuration?",
+        "options": {
+            "a": "dispatcher.any",
+            "b": "dispatcher.xml",
+            "c": "dispatcher.conf",
+            "d": "dispatcher.json"
+        },
+        "correctAnswer": "* a) dispatcher.any",
+        "explanation": "* `dispatcher.any` is the main configuration file for Dispatcher."
+    },
+    {
+        "number": "16",
+        "question": "Which log file shows Dispatcher cache hits and misses?",
+        "options": {
+            "a": "access.log",
+            "b": "dispatcher.log",
+            "c": "error.log",
+            "d": "request.log"
+        },
+        "correctAnswer": "* b) dispatcher.log",
+        "explanation": "* Dispatcher maintains its own log to track caching behavior."
+    },
+    {
+        "number": "17",
+        "question": "Where should environment-specific OSGi configurations be placed?",
+        "options": {
+            "a": "`/content/config`",
+            "b": "<pre><code>`/apps/project/config.&lt;runmode&gt;`</code></pre>",
+            "c": "`/etc/config`",
+            "d": "`/conf/project/config`"
+        },
+        "correctAnswer": "* b) `/apps/project/config.<runmode>`",
+        "explanation": "* Runmode-based configs are stored under `/apps/project/config.<runmode>`."
+    },
+    {
+        "number": "18",
+        "question": "Which file name format is correct for an OSGi configuration?",
+        "options": {
+            "a": "com.adobe.myconfig.cfg.json",
+            "b": "com.day.cq.mailer.oauth.impl.OAuthConfig.cfg.json",
+            "c": "myconfig.xml",
+            "d": "cq.config.json"
+        },
+        "correctAnswer": "* b) com.day.cq.mailer.oauth.impl.OAuthConfig.cfg.json",
+        "explanation": "* OSGi configuration files must use the fully qualified class name with `.cfg.json`."
+    },
+    {
+        "number": "19",
+        "question": "Which property is used to map JCR properties into Sling Models?",
+        "options": {
+            "a": "@Service",
+            "b": "@Inject",
+            "c": "@ValueMapValue",
+            "d": "@Reference"
+        },
+        "correctAnswer": "* c) @ValueMapValue",
+        "explanation": "* `@ValueMapValue` is used to inject JCR property values into Sling Models."
+    },
+    {
+        "number": "20",
+        "question": "What is the primary benefit of Oak indexes in AEM?",
+        "options": {
+            "a": "Reduce log size",
+            "b": "Improve query performance",
+            "c": "Increase security of workflows",
+            "d": "Manage dispatcher caching"
+        },
+        "correctAnswer": "* b) Improve query performance",
+        "explanation": "* Oak indexes optimize queries and prevent performance bottlenecks in AEM."
+    },
+    {
+        "number": "21",
+        "question": "Which persistence manager is used by default in AEM 6.5 and AEM as a Cloud Service?",
+        "options": {
+            "a": "MongoDB",
+            "b": "TarMK",
+            "c": "RDBMS",
+            "d": "FileDataStore"
+        },
+        "correctAnswer": "* b) TarMK",
+        "explanation": "* TarMK (Tar Microkernel) is the default persistence option in on-premise and cloud AEM for most cases."
+    },
+    {
+        "number": "22",
+        "question": "Which of the following is **NOT** a step in the AEM replication process?",
+        "options": {
+            "a": "Activation from author",
+            "b": "Agent queues request",
+            "c": "Dispatcher clears cache",
+            "d": "Workflow payload is encrypted"
+        },
+        "correctAnswer": "* d) Workflow payload is encrypted",
+        "explanation": "* Replication involves author → publish → dispatcher, but encryption of workflow payload is not part of it."
+    },
+    {
+        "number": "23",
+        "question": "Which AEM console is used to manage workflows?",
+        "options": {
+            "a": "CRXDE Lite",
+            "b": "Tools → Workflow",
+            "c": "OSGi Web Console",
+            "d": "ACS Commons"
+        },
+        "correctAnswer": "* b) Tools → Workflow",
+        "explanation": "* The Workflow console is used to create, manage, and monitor workflows in AEM."
+    },
+    {
+        "number": "24",
+        "question": "How do you define a client library folder?",
+        "options": {
+            "a": "jcr:primaryType = cq:ClientLibraryFolder",
+            "b": "sling:resourceType = clientlib",
+            "c": "jcr:contentType = css/js",
+            "d": "cq:templateType = clientlib"
+        },
+        "correctAnswer": "* a) jcr:primaryType = cq:ClientLibraryFolder",
+        "explanation": "* Client libraries are defined using `cq:ClientLibraryFolder`."
+    },
+    {
+        "number": "25",
+        "question": "What is the correct way to include a clientlib in HTL?",
+        "options": {
+            "a": "${clientlib.include(\"project.base\")}",
+            "b": "<pre><code>&lt;cq:includeClientLib categories=&quot;project.base&quot;/&gt;</code></pre>",
+            "c": "<pre><code>&lt;link src=&quot;project.base&quot;/&gt;</code></pre>",
+            "d": "<pre><code>&lt;ui:clientLib type=&quot;js&quot;/&gt;</code></pre>"
+        },
+        "correctAnswer": "* b) <cq:includeClientLib categories=\"project.base\"/>",
+        "explanation": "* The `cq:includeClientLib` tag is used in HTL/JSP to include client libraries."
+    },
+    {
+        "number": "26",
+        "question": "Which OSGi configuration manages AEM users and groups synchronization with LDAP?",
+        "options": {
+            "a": "com.adobe.granite.auth.ldap.impl.LdapIdentityProvider",
+            "b": "com.adobe.granite.workflow.core.WorkflowSession",
+            "c": "com.day.cq.mailer.DefaultMailService",
+            "d": "org.apache.sling.engine.impl.auth.SlingAuthenticator"
+        },
+        "correctAnswer": "* a) com.adobe.granite.auth.ldap.impl.LdapIdentityProvider",
+        "explanation": "* This OSGi config integrates LDAP with AEM identity management."
+    },
+    {
+        "number": "27",
+        "question": "What is the main difference between a Static Template and an Editable Template?",
+        "options": {
+            "a": "Static templates use ReactJS, Editable templates use HTL",
+            "b": "Static templates are defined under /apps, Editable under /conf",
+            "c": "Static templates are only for mobile, Editable for desktop",
+            "d": "Static templates cannot use components"
+        },
+        "correctAnswer": "* b) Static templates are defined under /apps, Editable under /conf",
+        "explanation": "* Static templates are stored under `/apps`, editable templates under `/conf`."
+    },
+    {
+        "number": "28",
+        "question": "Which Granite UI field type is used to select multiple options in a dialog?",
+        "options": {
+            "a": "textfield",
+            "b": "pathfield",
+            "c": "checkbox",
+            "d": "multifield"
+        },
+        "correctAnswer": "* d) multifield",
+        "explanation": "* Multifield allows multiple values in dialogs."
+    },
+    {
+        "number": "29",
+        "question": "What is the default root path for assets in the AEM DAM?",
+        "options": {
+            "a": "/etc/assets",
+            "b": "/var/dam",
+            "c": "/content/dam",
+            "d": "/assets"
+        },
+        "correctAnswer": "* c) /content/dam",
+        "explanation": "* All assets are stored under `/content/dam`."
+    },
+    {
+        "number": "30",
+        "question": "Which service is responsible for user-generated content storage in AEM?",
+        "options": {
+            "a": "UGC Content Repository",
+            "b": "SRP (Storage Resource Provider)",
+            "c": "MSM (Multi-Site Manager)",
+            "d": "Dispatcher"
+        },
+        "correctAnswer": "* b) SRP (Storage Resource Provider)",
+        "explanation": "* SRP stores user-generated content in AEM Communities."
+    },
+    {
+        "number": "31",
+        "question": "Which dispatcher farm section defines what content is cacheable?",
+        "options": {
+            "a": "/clientheaders",
+            "b": "/cache",
+            "c": "/virtualhosts",
+            "d": "/renders"
+        },
+        "correctAnswer": "* b) /cache",
+        "explanation": "* The `/cache` section defines what content is cached."
+    },
+    {
+        "number": "32",
+        "question": "Which command is used to build and deploy AEM Maven projects?",
+        "options": {
+            "a": "mvn start",
+            "b": "mvn clean install -PautoInstallPackage",
+            "c": "npm run build",
+            "d": "gradle build"
+        },
+        "correctAnswer": "* b) mvn clean install -PautoInstallPackage",
+        "explanation": "* This Maven command builds and installs content packages into AEM."
+    },
+    {
+        "number": "33",
+        "question": "In AEM, what does MSM (Multi-Site Manager) provide?",
+        "options": {
+            "a": "Dispatcher configuration",
+            "b": "Translation workflows",
+            "c": "Site inheritance and rollout",
+            "d": "DAM asset versioning"
+        },
+        "correctAnswer": "* c) Site inheritance and rollout",
+        "explanation": "* MSM allows sharing structures and content across sites."
+    },
+    {
+        "number": "34",
+        "question": "What is the purpose of a rollout configuration in MSM?",
+        "options": {
+            "a": "To build clientlibs",
+            "b": "To define how changes propagate to live copies",
+            "c": "To configure replication agents",
+            "d": "To create OSGi services"
+        },
+        "correctAnswer": "* b) To define how changes propagate to live copies",
+        "explanation": "* Rollout configs determine rules for syncing blueprint to live copies."
+    },
+    {
+        "number": "35",
+        "question": "Which runmode should be used for authoring instances?",
+        "options": {
+            "a": "dev",
+            "b": "author",
+            "c": "publish",
+            "d": "staging"
+        },
+        "correctAnswer": "* b) author",
+        "explanation": "* Author runmode is used for content authoring instances."
+    },
+    {
+        "number": "36",
+        "question": "Which tool is used to manage users and groups in AEM?",
+        "options": {
+            "a": "CRXDE Lite",
+            "b": "User Administration console",
+            "c": "Workflow console",
+            "d": "Dispatcher"
+        },
+        "correctAnswer": "* b) User Administration console",
+        "explanation": "* User Admin console allows creating and managing users/groups."
+    },
+    {
+        "number": "37",
+        "question": "What is the correct syntax to access a page property in HTL?",
+        "options": {
+            "a": "${properties[\"jcr:title\"]}",
+            "b": "${page.title}",
+            "c": "${pageProperties.jcr:title}",
+            "d": "${getProperty(\"title\")}"
+        },
+        "correctAnswer": "* a) ${properties[\"jcr:title\"]}",
+        "explanation": "* Page properties are accessed through the `properties` object in HTL."
+    },
+    {
+        "number": "38",
+        "question": "Which Adobe tool helps analyze Dispatcher rules and caching issues?",
+        "options": {
+            "a": "CRXDE Lite",
+            "b": "Dispatcher Tools",
+            "c": "Experience Manager Analyzer",
+            "d": "VLT Tool"
+        },
+        "correctAnswer": "* b) Dispatcher Tools",
+        "explanation": "* Dispatcher Tools help simulate and debug Dispatcher configs."
+    },
+    {
+        "number": "39",
+        "question": "Which OSGi service is responsible for sending emails in AEM?",
+        "options": {
+            "a": "com.day.cq.mailer.DefaultMailService",
+            "b": "org.apache.sling.mailer",
+            "c": "com.adobe.granite.email.EmailManager",
+            "d": "cq.workflow.mailService"
+        },
+        "correctAnswer": "* a) com.day.cq.mailer.DefaultMailService",
+        "explanation": "* This OSGi service sends emails via SMTP from AEM."
+    },
+    {
+        "number": "40",
+        "question": "In AEM, what does the `cq:designPath` property define?",
+        "options": {
+            "a": "The template path",
+            "b": "The page policy configuration",
+            "c": "The path to design dialog configurations",
+            "d": "The replication agent"
+        },
+        "correctAnswer": "* b) The page policy configuration",
+        "explanation": "* `cq:designPath` links a page to its design configuration in editable templates."
+    },
+    {
+        "number": "41",
+        "question": "Which of the following is used to create content packages in AEM?",
+        "options": {
+            "a": "CRXDE Lite",
+            "b": "Package Manager",
+            "c": "Dispatcher",
+            "d": "Workflow console"
+        },
+        "correctAnswer": "* b) Package Manager",
+        "explanation": "* The Package Manager allows developers to create, upload, and install content packages in AEM."
+    },
+    {
+        "number": "42",
+        "question": "What is the purpose of `filter.xml` in an AEM content package?",
+        "options": {
+            "a": "To define client libraries",
+            "b": "To define which repository paths are included",
+            "c": "To store dispatcher cache rules",
+            "d": "To configure OSGi services"
+        },
+        "correctAnswer": "* b) To define which repository paths are included",
+        "explanation": "* `filter.xml` determines which content paths are part of the package."
+    },
+    {
+        "number": "43",
+        "question": "Which AEM tool helps create project structures following best practices?",
+        "options": {
+            "a": "CRXDE Lite",
+            "b": "Maven AEM Archetype",
+            "c": "Dispatcher Tools",
+            "d": "ACS Commons"
+        },
+        "correctAnswer": "* b) Maven AEM Archetype",
+        "explanation": "* The Maven AEM Project Archetype generates recommended project structures."
+    },
+    {
+        "number": "44",
+        "question": "In AEM, what does the “replication agent” do?",
+        "options": {
+            "a": "Caches HTML in Dispatcher",
+            "b": "Synchronizes content from author to publish",
+            "c": "Manages OSGi bundles",
+            "d": "Optimizes queries"
+        },
+        "correctAnswer": "* b) Synchronizes content from author to publish",
+        "explanation": "* Replication agents deliver content from author instances to publish instances."
+    },
+    {
+        "number": "45",
+        "question": "What is the main difference between Sling Servlets registered by path vs by resource type?",
+        "options": {
+            "a": "Path-based servlets require authentication",
+            "b": "Resource type servlets are more reusable",
+            "c": "Path-based servlets are faster",
+            "d": "Resource type servlets cannot be cached"
+        },
+        "correctAnswer": "* b) Resource type servlets are more reusable",
+        "explanation": "* Resource type servlets allow flexibility by binding logic to components rather than fixed paths."
+    },
+    {
+        "number": "46",
+        "question": "What is the purpose of the `cq:allowedTemplates` property on a page?",
+        "options": {
+            "a": "To define which templates can be used under that page",
+            "b": "To define which clientlibs are allowed",
+            "c": "To restrict dialog fields",
+            "d": "To configure workflows"
+        },
+        "correctAnswer": "* a) To define which templates can be used under that page",
+        "explanation": "* `cq:allowedTemplates` controls template availability for child pages."
+    },
+    {
+        "number": "47",
+        "question": "Which HTTP method is used by Sling POST servlet for node creation?",
+        "options": {
+            "a": "GET",
+            "b": "POST",
+            "c": "PUT",
+            "d": "DELETE"
+        },
+        "correctAnswer": "* b) POST",
+        "explanation": "* The Sling POST servlet handles creating/updating nodes via POST requests."
+    },
+    {
+        "number": "48",
+        "question": "Which feature in AEM allows sharing assets and metadata across different sites?",
+        "options": {
+            "a": "MSM",
+            "b": "Content Fragments",
+            "c": "DAM",
+            "d": "Asset Share Commons"
+        },
+        "correctAnswer": "* c) DAM",
+        "explanation": "* The Digital Asset Manager (DAM) stores and shares media across multiple sites."
+    },
+    {
+        "number": "49",
+        "question": "Which of the following is a valid OSGi configuration file format in AEM?",
+        "options": {
+            "a": ".cfg.json",
+            "b": ".xml",
+            "c": ".ini",
+            "d": ".yml"
+        },
+        "correctAnswer": "* a) .cfg.json",
+        "explanation": "* OSGi configs use `.cfg.json` or `.config` formats."
+    },
+    {
+        "number": "50",
+        "question": "What is the correct property to define clientlib categories?",
+        "options": {
+            "a": "cq:category",
+            "b": "categories",
+            "c": "cq:clientlib",
+            "d": "jcr:category"
+        },
+        "correctAnswer": "* b) categories",
+        "explanation": "* The `categories` property declares where clientlibs belong."
+    },
+    {
+        "number": "51",
+        "question": "Which of these is NOT a feature of Editable Templates?",
+        "options": {
+            "a": "Policies",
+            "b": "Initial Content",
+            "c": "Structure",
+            "d": "Replication Agents"
+        },
+        "correctAnswer": "* d) Replication Agents",
+        "explanation": "* Replication agents are unrelated to templates."
+    },
+    {
+        "number": "52",
+        "question": "What is the default group for AEM administrators?",
+        "options": {
+            "a": "authors",
+            "b": "editors",
+            "c": "administrators",
+            "d": "content-authors"
+        },
+        "correctAnswer": "* c) administrators",
+        "explanation": "* The `administrators` group provides full access in AEM."
+    },
+    {
+        "number": "53",
+        "question": "Which Granite UI field is best for selecting a path in AEM dialogs?",
+        "options": {
+            "a": "pathfield",
+            "b": "textfield",
+            "c": "select",
+            "d": "multifield"
+        },
+        "correctAnswer": "* a) pathfield",
+        "explanation": "* The `pathfield` is used to browse and select repository paths."
+    },
+    {
+        "number": "54",
+        "question": "Which file in an AEM project defines Maven dependencies?",
+        "options": {
+            "a": "settings.xml",
+            "b": "pom.xml",
+            "c": "filter.xml",
+            "d": "package.json"
+        },
+        "correctAnswer": "* b) pom.xml",
+        "explanation": "* The `pom.xml` file defines Maven dependencies and build configuration."
+    },
+    {
+        "number": "55",
+        "question": "In AEM workflows, which node type represents a process step?",
+        "options": {
+            "a": "cq:WorkflowProcess",
+            "b": "cq:WorkflowNode",
+            "c": "nt:unstructured",
+            "d": "sling:resourceType"
+        },
+        "correctAnswer": "* a) cq:WorkflowProcess",
+        "explanation": "* `cq:WorkflowProcess` nodes define workflow steps executed in workflows."
+    },
+    {
+        "number": "56",
+        "question": "What is the default context path for the AEM Author instance?",
+        "options": {
+            "a": ":4502",
+            "b": ":8080",
+            "c": ":4503",
+            "d": ":80"
+        },
+        "correctAnswer": "* a) :4502",
+        "explanation": "* By default, author runs on port 4502, publish on 4503."
+    },
+    {
+        "number": "57",
+        "question": "Which type of OSGi service should be used to listen for repository events?",
+        "options": {
+            "a": "EventHandler",
+            "b": "Servlet",
+            "c": "WorkflowLauncher",
+            "d": "SlingModel"
+        },
+        "correctAnswer": "* a) EventHandler",
+        "explanation": "* `EventHandler` services listen to repository and system events."
+    },
+    {
+        "number": "58",
+        "question": "Which HTL expression option is used to escape HTML?",
+        "options": {
+            "a": "context=\"scriptstring\"",
+            "b": "context=\"unsafe\"",
+            "c": "context=\"html\"",
+            "d": "context=\"uri\""
+        },
+        "correctAnswer": "* c) context=\"html\"",
+        "explanation": "* `context=\"html\"` ensures proper escaping for HTML output."
+    },
+    {
+        "number": "59",
+        "question": "What is the purpose of the AEM Content Fragment Model?",
+        "options": {
+            "a": "To define layouts for Experience Fragments",
+            "b": "To define structured data for Content Fragments",
+            "c": "To configure replication agents",
+            "d": "To create clientlibs"
+        },
+        "correctAnswer": "* b) To define structured data for Content Fragments",
+        "explanation": "* Content Fragment Models define schemas for reusable structured content."
+    },
+    {
+        "number": "60",
+        "question": "Which service is used to schedule jobs in AEM?",
+        "options": {
+            "a": "WorkflowManager",
+            "b": "Scheduler service",
+            "c": "JobManager",
+            "d": "Granite TaskManager"
+        },
+        "correctAnswer": "* b) Scheduler service",
+        "explanation": "* The OSGi Scheduler service executes recurring jobs in AEM."
+    },
+    {
+        "number": "61",
+        "question": "What does the `cq:dialog` node define in a component?",
+        "options": {
+            "a": "The template structure",
+            "b": "The authoring dialog for the component",
+            "c": "The client library path",
+            "d": "The OSGi configuration"
+        },
+        "correctAnswer": "* b) The authoring dialog for the component",
+        "explanation": "* The `cq:dialog` node defines the component’s authoring dialog in Touch UI."
+    },
+    {
+        "number": "62",
+        "question": "Which repository path contains replication agents?",
+        "options": {
+            "a": "/etc/replication/agents.author",
+            "b": "/var/replication/agents",
+            "c": "/conf/agents",
+            "d": "/content/replication/agents"
+        },
+        "correctAnswer": "* a) /etc/replication/agents.author",
+        "explanation": "* Replication agents are configured under `/etc/replication`."
+    },
+    {
+        "number": "63",
+        "question": "In AEM, what does the workflow launcher do?",
+        "options": {
+            "a": "Manages replication",
+            "b": "Triggers workflows based on repository events",
+            "c": "Schedules background jobs",
+            "d": "Installs packages"
+        },
+        "correctAnswer": "* b) Triggers workflows based on repository events",
+        "explanation": "* Workflow launchers automatically trigger workflows when repository conditions are met."
+    },
+    {
+        "number": "64",
+        "question": "Which Granite UI component allows selecting dates in a dialog?",
+        "options": {
+            "a": "datepicker",
+            "b": "datetime",
+            "c": "calendarfield",
+            "d": "timepicker"
+        },
+        "correctAnswer": "* a) datepicker",
+        "explanation": "* The Granite UI `datepicker` is used for date selection."
+    },
+    {
+        "number": "65",
+        "question": "Which property determines if a component is visible in the sidekick/editor?",
+        "options": {
+            "a": "componentGroup",
+            "b": "visible",
+            "c": "cq:show",
+            "d": "sling:resourceSuperType"
+        },
+        "correctAnswer": "* a) componentGroup",
+        "explanation": "* The `componentGroup` property organizes and displays components in the editor."
+    },
+    {
+        "number": "66",
+        "question": "What is the primary use of a service user in AEM?",
+        "options": {
+            "a": "To log in to CRXDE",
+            "b": "To provide secure programmatic access without admin accounts",
+            "c": "To replicate content",
+            "d": "To configure dispatcher"
+        },
+        "correctAnswer": "* b) To provide secure programmatic access without admin accounts",
+        "explanation": "* Service users are non-interactive users for secure background service access."
+    },
+    {
+        "number": "67",
+        "question": "What is the recommended way to manage configuration across environments in AEM?",
+        "options": {
+            "a": "Use CRXDE to update directly",
+            "b": "Store configs under /etc/config",
+            "c": "Use OSGi runmode-specific configs",
+            "d": "Hardcode values in Sling Models"
+        },
+        "correctAnswer": "* c) Use OSGi runmode-specific configs",
+        "explanation": "* Environment-specific configs should be managed via runmode OSGi configs."
+    },
+    {
+        "number": "68",
+        "question": "Which persistence option does AEM Communities use for UGC (User-Generated Content)?",
+        "options": {
+            "a": "SRP (Storage Resource Provider)",
+            "b": "DAM",
+            "c": "TarMK",
+            "d": "MongoDB only"
+        },
+        "correctAnswer": "* a) SRP (Storage Resource Provider)",
+        "explanation": "* SRP handles UGC storage for AEM Communities."
+    },
+    {
+        "number": "69",
+        "question": "Which Sling annotation is used to export models to JSON?",
+        "options": {
+            "a": "@Exporter",
+            "b": "@JsonOutput",
+            "c": "@ExportJson",
+            "d": "@Expose"
+        },
+        "correctAnswer": "* a) @Exporter",
+        "explanation": "* Sling Models can be exported to JSON using the `@Exporter` annotation."
+    },
+    {
+        "number": "70",
+        "question": "What is the default path for AEM OSGi console?",
+        "options": {
+            "a": "/system/osgi",
+            "b": "/crx/console",
+            "c": "/system/console",
+            "d": "/osgi/config"
+        },
+        "correctAnswer": "* c) /system/console",
+        "explanation": "* The OSGi web console is accessible at `/system/console`."
+    },
+    {
+        "number": "71",
+        "question": "Which property allows inheritance of content in AEM components?",
+        "options": {
+            "a": "cq:inheritance",
+            "b": "sling:resourceSuperType",
+            "c": "cq:isInherited",
+            "d": "sling:include"
+        },
+        "correctAnswer": "* b) sling:resourceSuperType",
+        "explanation": "* Component inheritance is achieved using `sling:resourceSuperType`."
+    },
+    {
+        "number": "72",
+        "question": "What is the main function of AEM Dispatcher filters?",
+        "options": {
+            "a": "To minify clientlibs",
+            "b": "To allow/block specific HTTP requests",
+            "c": "To rewrite URLs",
+            "d": "To configure workflows"
+        },
+        "correctAnswer": "* b) To allow/block specific HTTP requests",
+        "explanation": "* Dispatcher filters protect publish instances by restricting requests."
+    },
+    {
+        "number": "73",
+        "question": "Which AEM module handles search and indexing?",
+        "options": {
+            "a": "Oak Indexes",
+            "b": "DAM Asset Service",
+            "c": "Workflow Engine",
+            "d": "MSM"
+        },
+        "correctAnswer": "* a) Oak Indexes",
+        "explanation": "* Oak indexes optimize and manage search queries in AEM."
+    },
+    {
+        "number": "74",
+        "question": "Which workflow step is used to call custom Java logic?",
+        "options": {
+            "a": "Participant Step",
+            "b": "Process Step",
+            "c": "Container Step",
+            "d": "Split Step"
+        },
+        "correctAnswer": "* b) Process Step",
+        "explanation": "* Process steps execute custom Java code in workflows."
+    },
+    {
+        "number": "75",
+        "question": "Which of these is a best practice for clientlibs?",
+        "options": {
+            "a": "Place inline JavaScript in HTL",
+            "b": "Use categories and dependencies properly",
+            "c": "Load all libraries globally",
+            "d": "Avoid using categories"
+        },
+        "correctAnswer": "* b) Use categories and dependencies properly",
+        "explanation": "* Organizing clientlibs into categories ensures modularity and efficiency."
+    },
+    {
+        "number": "76",
+        "question": "In AEM Cloud Service, which tool is used for CI/CD pipelines?",
+        "options": {
+            "a": "Jenkins",
+            "b": "Adobe Cloud Manager",
+            "c": "Bamboo",
+            "d": "GitHub Actions"
+        },
+        "correctAnswer": "* b) Adobe Cloud Manager",
+        "explanation": "* Cloud Manager manages builds, deployments, and pipelines for AEM as a Cloud Service."
+    },
+    {
+        "number": "77",
+        "question": "Which node type is used for a page in AEM?",
+        "options": {
+            "a": "cq:Page",
+            "b": "nt:page",
+            "c": "sling:page",
+            "d": "cq:ContentPage"
+        },
+        "correctAnswer": "* a) cq:Page",
+        "explanation": "* Pages are stored as `cq:Page` nodes in JCR."
+    },
+    {
+        "number": "78",
+        "question": "Which is the recommended method for authentication in AEM Cloud Service?",
+        "options": {
+            "a": "Local login with admin",
+            "b": "IMS (Adobe Identity Management System)",
+            "c": "LDAP only",
+            "d": "Hardcoded credentials"
+        },
+        "correctAnswer": "* b) IMS (Adobe Identity Management System)",
+        "explanation": "* IMS provides secure authentication for AEM Cloud Service users."
+    },
+    {
+        "number": "79",
+        "question": "What is the purpose of the `cq:dialogContent` node?",
+        "options": {
+            "a": "To define dialog layout",
+            "b": "To store component styles",
+            "c": "To manage dispatcher cache rules",
+            "d": "To configure workflows"
+        },
+        "correctAnswer": "* a) To define dialog layout",
+        "explanation": "* `cq:dialogContent` holds the fields inside a component dialog."
+    },
+    {
+        "number": "80",
+        "question": "Which Granite UI component allows creating a dropdown in dialogs?",
+        "options": {
+            "a": "select",
+            "b": "textfield",
+            "c": "pathfield",
+            "d": "multifield"
+        },
+        "correctAnswer": "* a) select",
+        "explanation": "* The Granite UI `select` component provides dropdown functionality."
+    },
+    {
+        "number": "81",
+        "question": "Which API is used for querying the JCR in AEM?",
+        "options": {
+            "a": "Sling API",
+            "b": "JCR API",
+            "c": "Oak API",
+            "d": "Granite API"
+        },
+        "correctAnswer": "* b) JCR API",
+        "explanation": "* AEM uses the standard JCR API to interact with repository content."
+    },
+    {
+        "number": "82",
+        "question": "Which Adobe service provides translation integration in AEM?",
+        "options": {
+            "a": "Adobe Target",
+            "b": "Adobe Sensei",
+            "c": "Adobe Translation Framework",
+            "d": "Adobe Campaign"
+        },
+        "correctAnswer": "* c) Adobe Translation Framework",
+        "explanation": "* The Translation Framework integrates external translation services into AEM."
+    },
+    {
+        "number": "83",
+        "question": "Which annotation in Sling Models is used to adapt a request or resource?",
+        "options": {
+            "a": "@Adaptable",
+            "b": "@Model(adaptables=...)",
+            "c": "@InjectAdaptable",
+            "d": "@SlingResource"
+        },
+        "correctAnswer": "* b) @Model(adaptables=...)",
+        "explanation": "* Sling Models are annotated with `@Model(adaptables=...)` to define adaptables."
+    },
+    {
+        "number": "84",
+        "question": "What is the purpose of a Page Policy in editable templates?",
+        "options": {
+            "a": "Define caching rules",
+            "b": "Define allowed components and styles",
+            "c": "Define dispatcher filters",
+            "d": "Define workflow steps"
+        },
+        "correctAnswer": "* b) Define allowed components and styles",
+        "explanation": "* Page Policies configure design rules for editable templates."
+    },
+    {
+        "number": "85",
+        "question": "Which HTTP status code indicates content has been successfully replicated in AEM?",
+        "options": {
+            "a": "200",
+            "b": "201",
+            "c": "202",
+            "d": "404"
+        },
+        "correctAnswer": "* c) 202",
+        "explanation": "* A replication response of 202 means the request was accepted."
+    },
+    {
+        "number": "86",
+        "question": "Which of these tools is used to view replication queues?",
+        "options": {
+            "a": "CRXDE Lite",
+            "b": "Replication Agents console",
+            "c": "OSGi console",
+            "d": "Dispatcher logs"
+        },
+        "correctAnswer": "* b) Replication Agents console",
+        "explanation": "* Replication queues are visible in the Replication console."
+    },
+    {
+        "number": "87",
+        "question": "Which path stores workflow models in AEM?",
+        "options": {
+            "a": "/etc/workflows/models",
+            "b": "/conf/workflows",
+            "c": "/var/workflows",
+            "d": "/apps/workflows"
+        },
+        "correctAnswer": "* a) /etc/workflows/models",
+        "explanation": "* Workflow models are stored under `/etc/workflows/models`."
+    },
+    {
+        "number": "88",
+        "question": "Which persistence model is used by AEM as a Cloud Service?",
+        "options": {
+            "a": "MongoMK",
+            "b": "TarMK",
+            "c": "Segment Store",
+            "d": "Cloud-native Document Store"
+        },
+        "correctAnswer": "* d) Cloud-native Document Store",
+        "explanation": "* AEM Cloud Service uses a cloud-native, scalable document store."
+    },
+    {
+        "number": "89",
+        "question": "Which is the correct property for enabling component drag-and-drop in the editor?",
+        "options": {
+            "a": "cq:editable",
+            "b": "cq:dropTarget",
+            "c": "cq:draggable",
+            "d": "cq:layout"
+        },
+        "correctAnswer": "* b) cq:dropTarget",
+        "explanation": "* `cq:dropTarget` defines areas where components can be dropped."
+    },
+    {
+        "number": "90",
+        "question": "Which of these is a key feature of AEM Content Fragments?",
+        "options": {
+            "a": "Layout and design",
+            "b": "Structured content independent of layout",
+            "c": "Dispatcher cache control",
+            "d": "Workflow process automation"
+        },
+        "correctAnswer": "* b) Structured content independent of layout",
+        "explanation": "* Content Fragments represent structured content, separate from layout."
+    },
+    {
+        "number": "91",
+        "question": "Which path contains AEM logs by default?",
+        "options": {
+            "a": "/etc/logs",
+            "b": "/crx/logs",
+            "c": "/crx-quickstart/logs",
+            "d": "/var/logs"
+        },
+        "correctAnswer": "* c) /crx-quickstart/logs",
+        "explanation": "* Logs are stored under `/crx-quickstart/logs`."
+    },
+    {
+        "number": "92",
+        "question": "Which API is recommended for headless delivery of AEM content?",
+        "options": {
+            "a": "GraphQL API",
+            "b": "JCR-SQL2",
+            "c": "Sling Models Exporter",
+            "d": "SOAP API"
+        },
+        "correctAnswer": "* a) GraphQL API",
+        "explanation": "* AEM provides GraphQL APIs for headless content delivery."
+    },
+    {
+        "number": "93",
+        "question": "Which mechanism allows multiple authors to collaborate without overwriting content?",
+        "options": {
+            "a": "Locking",
+            "b": "Versioning",
+            "c": "Workflows",
+            "d": "MSM"
+        },
+        "correctAnswer": "* a) Locking",
+        "explanation": "* Locking prevents conflicting edits by multiple authors."
+    },
+    {
+        "number": "94",
+        "question": "Which AEM feature allows content to be reused across channels like mobile, web, and social?",
+        "options": {
+            "a": "Content Fragments",
+            "b": "Experience Fragments",
+            "c": "MSM",
+            "d": "Dispatcher"
+        },
+        "correctAnswer": "* b) Experience Fragments",
+        "explanation": "* Experience Fragments are reusable blocks of content + layout across channels."
+    },
+    {
+        "number": "95",
+        "question": "What is the default port of AEM Publish instance?",
+        "options": {
+            "a": "4502",
+            "b": "4503",
+            "c": "8080",
+            "d": "80"
+        },
+        "correctAnswer": "* b) 4503",
+        "explanation": "* By default, publish runs on port 4503."
+    },
+    {
+        "number": "96",
+        "question": "Which configuration ensures queries run efficiently in AEM?",
+        "options": {
+            "a": "Workflow Models",
+            "b": "Oak Indexes",
+            "c": "Dispatcher Filters",
+            "d": "Clientlibs"
+        },
+        "correctAnswer": "* b) Oak Indexes",
+        "explanation": "* Oak indexes optimize query execution."
+    },
+    {
+        "number": "97",
+        "question": "Which HTTP method is used by AEM replication agents?",
+        "options": {
+            "a": "GET",
+            "b": "POST",
+            "c": "PUT",
+            "d": "DELETE"
+        },
+        "correctAnswer": "* b) POST",
+        "explanation": "* Replication agents send POST requests to publish instances."
+    },
+    {
+        "number": "98",
+        "question": "Which AEM component is responsible for image renditions?",
+        "options": {
+            "a": "DAM Asset Editor",
+            "b": "Rendition Servlet",
+            "c": "Workflow Image Step",
+            "d": "Image Component"
+        },
+        "correctAnswer": "* b) Rendition Servlet",
+        "explanation": "* The Rendition Servlet generates image renditions dynamically."
+    },
+    {
+        "number": "99",
+        "question": "Which type of cache does the Dispatcher provide?",
+        "options": {
+            "a": "Memory-only cache",
+            "b": "File-based web cache",
+            "c": "Database cache",
+            "d": "CDN cache"
+        },
+        "correctAnswer": "* b) File-based web cache",
+        "explanation": "* Dispatcher caches pages as static files for fast delivery."
+    },
+    {
+        "number": "100",
+        "question": "Which tool allows installing AEM packages via command line?",
+        "options": {
+            "a": "VLT Tool",
+            "b": "CRXDE Lite",
+            "c": "Package Manager UI only",
+            "d": "Dispatcher"
+        },
+        "correctAnswer": "* a) VLT Tool",
+        "explanation": "* The VLT (Vault) tool allows installing and managing content packages via CLI."
+    }
+]

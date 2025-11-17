@@ -1,0 +1,1058 @@
+[
+    {
+        "number": "1",
+        "question": "What is the correct location in the AEM project structure for the Dispatcher configuration files (e.g., `default.farm`)?",
+        "options": {
+            "a": "`ui.apps/src/main/content/META-INF/vault/config/`",
+            "b": "`dispatcher/src/conf/`",
+            "c": "`ui.config/src/main/content/jcr_root/apps/my-project/config/`",
+            "d": "`core/src/main/resources/`"
+        },
+        "correctAnswer": "* b) `dispatcher/src/conf/`",
+        "explanation": "* In the standard AEMaaCS Maven archetype, Dispatcher configurations are isolated in the **`dispatcher`** Maven module under the **`src/conf/`** path. This module is packaged separately for deployment via Cloud Manager."
+    },
+    {
+        "number": "2",
+        "question": "In AEMaaCS, what is the key design philosophy that prohibits code or configurations under `/apps` from being changed after deployment?",
+        "options": {
+            "a": "State Management",
+            "b": "Headless Architecture",
+            "c": "Immutability",
+            "d": "Content as a Service (CaaS)"
+        },
+        "correctAnswer": "* c) Immutability",
+        "explanation": "* The **Immutability** principle is central to AEMaaCS, ensuring code consistency and supporting the zero-downtime Blue/Green deployment strategy by making the `/apps` content read-only at runtime."
+    },
+    {
+        "number": "3",
+        "question": "Which artifact is built and uploaded to Cloud Manager to deploy OSGi configurations (`.cfg.json`) specific to different run modes?",
+        "options": {
+            "a": "`core`",
+            "b": "`ui.apps`",
+            "c": "`ui.config`",
+            "d": "`ui.content`"
+        },
+        "correctAnswer": "* c) `ui.config`",
+        "explanation": "* The **`ui.config`** Maven module is dedicated to managing all OSGi configurations (`.cfg.json` files), often partitioned by run mode (e.g., `.dev`, `.author`, `.publish`)."
+    },
+    {
+        "number": "4",
+        "question": "What is the primary tool used for code deployment into AEM as a Cloud Service environments?",
+        "options": {
+            "a": "CRX Package Manager",
+            "b": "FileVault (VLT)",
+            "c": "Cloud Manager Pipelines",
+            "d": "The AEM Developer Console"
+        },
+        "correctAnswer": "* c) Cloud Manager Pipelines",
+        "explanation": "* **Cloud Manager** is the mandatory, centralized CI/CD tool for AEMaaCS. All code deployments, testing, and promotion must be performed through its pipelines."
+    },
+    {
+        "number": "5",
+        "question": "Which `run mode` suffix should be used for an OSGi configuration file intended only for the Publish service in the staging environment?",
+        "options": {
+            "a": "`config.publish`",
+            "b": "`config.dev`",
+            "c": "`config.author.stage`",
+            "d": "`config.publish.stage`"
+        },
+        "correctAnswer": "* d) `config.publish.stage`",
+        "explanation": "* Run modes are combined using dot notation (`.`). This configuration is specific to the **`publish`** service and the **`stage`** environment, resulting in the suffix `.publish.stage`."
+    },
+    {
+        "number": "6",
+        "question": "Which file type is used in AEMaaCS to define JCR structures (e.g., folders, permissions, user groups) that the application needs to write to at runtime?",
+        "options": {
+            "a": "`filter.xml`",
+            "b": "`repoinit.txt`",
+            "c": "`content.xml`",
+            "d": "`sling:Folder`"
+        },
+        "correctAnswer": "* b) `repoinit.txt`",
+        "explanation": "* The **`repoinit.txt`** file contains repository initialization statements to create nodes, service users, and define access control lists (ACLs) needed for mutable content at runtime."
+    },
+    {
+        "number": "7",
+        "question": "In the Dispatcher configuration, what does setting `/allowAuthorized \"1\"` enable?",
+        "options": {
+            "a": "Only anonymous users can access the content.",
+            "b": "The Dispatcher cache is bypassed for all POST requests.",
+            "c": "Pages requested by authenticated users can be served from the Dispatcher cache.",
+            "d": "Only AEM Author instances are allowed access."
+        },
+        "correctAnswer": "* c) Pages requested by authenticated users can be served from the Dispatcher cache.",
+        "explanation": "* By default, authenticated requests bypass the cache. Setting **`/allowAuthorized \"1\"`** allows the Dispatcher to cache content for authenticated users, usually requiring additional rules to prevent caching personalized data globally."
+    },
+    {
+        "number": "8",
+        "question": "What is the recommended maximum TTL (Time-To-Live) for cached pages in the Dispatcher configuration for AEMaaCS?",
+        "options": {
+            "a": "5 minutes",
+            "b": "1 day",
+            "c": "1 week",
+            "d": "No limit, rely entirely on invalidation."
+        },
+        "correctAnswer": "* b) 1 day",
+        "explanation": "* While AEMaaCS relies heavily on content **invalidation**, setting a long, non-infinite TTL, such as **1 day**, is a recommended best practice to ensure stale content expires eventually in the event of a cache invalidation failure."
+    },
+    {
+        "number": "9",
+        "question": "How are changes to Client Libraries deployed to the Dispatcher cache invalidated in AEMaaCS?",
+        "options": {
+            "a": "A manual cache flush is required on every deployment.",
+            "b": "AEM automatically generates versioned URLs (fingerprinting) which trigger a cache update on deployment.",
+            "c": "The Dispatcher ignores Client Library caching.",
+            "d": "The CDN handles all caching and invalidation."
+        },
+        "correctAnswer": "* b) AEM automatically generates versioned URLs (fingerprinting) which trigger a cache update on deployment.",
+        "explanation": "* AEMaaCS uses a **client library fingerprinting** mechanism (appending a deployment timestamp to the URL) so that a deployment generates a new, unique URL, forcing the Dispatcher and CDN to fetch the new file."
+    },
+    {
+        "number": "10",
+        "question": "What mechanism ensures that AEMaaCS deployments occur with zero downtime?",
+        "options": {
+            "a": "Session Persistence",
+            "b": "Blue/Green Deployment (Rolling Updates)",
+            "c": "Replication Agents",
+            "d": "Dispatcher Load Balancing"
+        },
+        "correctAnswer": "* b) Blue/Green Deployment (Rolling Updates)",
+        "explanation": "* AEMaaCS uses a **Blue/Green deployment** strategy (also known as Rolling Updates). The new version of the code is deployed to new, running instances, and traffic is gradually shifted, ensuring continuous service availability."
+    },
+    {
+        "number": "11",
+        "question": "Where should custom Oak index definitions (e.g., for optimizing custom JCR queries) be placed in the project structure for AEMaaCS?",
+        "options": {
+            "a": "`ui.content` under `/oak:index`",
+            "b": "`core` module resources",
+            "c": "`ui.apps` under `/oak:index`",
+            "d": "Via the AEM Web Console"
+        },
+        "correctAnswer": "* c) `ui.apps` under `/oak:index`",
+        "explanation": "* Oak indexes are considered immutable configurations and must be placed in the **`ui.apps`** module under the path **`/oak:index`** for deployment with the code package."
+    },
+    {
+        "number": "12",
+        "question": "What is the recommended way to handle sensitive, mutable configuration values (e.g., API keys) that authors should be able to change in the AEMaaCS UI?",
+        "options": {
+            "a": "Hardcode them in the `core` bundle.",
+            "b": "Use OSGi configurations managed via Configuration Browser in Cloud Manager.",
+            "c": "Store them as JCR properties under `/content`.",
+            "d": "Store them as environment variables only."
+        },
+        "correctAnswer": "* b) Use OSGi configurations managed via Configuration Browser in Cloud Manager.",
+        "explanation": "* Sensitive, mutable configurations are best managed via **Cloud Manager's Configuration Browser** and applied as OSGi configurations (`.cfg.json`) to the running environment, keeping them out of the source code."
+    },
+    {
+        "number": "13",
+        "question": "What is the main purpose of the `ui.content` Maven module in an AEMaaCS project?",
+        "options": {
+            "a": "Java business logic",
+            "b": "OSGi configurations",
+            "c": "Frontend files (CSS/JS)",
+            "d": "Mutable content, such as Editable Templates, Policies, and initial content structures."
+        },
+        "correctAnswer": "* d) Mutable content, such as Editable Templates, Policies, and initial content structures.",
+        "explanation": "* The **`ui.content`** module contains content that is *expected* to be modified by authors, which includes the initial definitions for Editable Templates and their associated policies."
+    },
+    {
+        "number": "14",
+        "question": "When writing a custom AEM Health Check, which interface must the Java class implement to register it automatically?",
+        "options": {
+            "a": "`org.osgi.service.component.annotations.Component`",
+            "b": "`com.adobe.granite.task.ProcessStep`",
+            "c": "`org.apache.sling.hc.api.HealthCheck`",
+            "d": "`com.day.cq.wcm.api.WCMUsePojo`"
+        },
+        "correctAnswer": "* c) `org.apache.sling.hc.api.HealthCheck`",
+        "explanation": "* For an OSGi component to be recognized and registered as an AEM Health Check, it must implement the **`HealthCheck`** interface from the Sling Health Check API."
+    },
+    {
+        "number": "15",
+        "question": "In AEMaaCS, how should a developer implement a periodic task?",
+        "options": {
+            "a": "By creating a custom Cron Job outside of AEM.",
+            "b": "By creating a custom `WorkflowProcess`.",
+            "c": "By using Sling Schedulers (via `@Component` properties).",
+            "d": "By using JCR Event Listeners."
+        },
+        "correctAnswer": "* c) By using Sling Schedulers (via `@Component` properties).",
+        "explanation": "* **Sling Schedulers** are the standard OSGi-compliant method for executing recurring or delayed jobs within the AEM environment, typically configured using a cron expression in the component properties."
+    },
+    {
+        "number": "16",
+        "question": "In AEMaaCS, where must all custom code, configurations, and components reside?",
+        "options": {
+            "a": "Under `/content`",
+            "b": "Under `/apps` (as immutable content)",
+            "c": "Under `/var`",
+            "d": "Under `/etc`"
+        },
+        "correctAnswer": "* b) Under `/apps` (as immutable content)",
+        "explanation": "* All application-specific code, scripts, and configurations must be deployed under **`/apps`**, maintaining the principle of immutability."
+    },
+    {
+        "number": "17",
+        "question": "What does the `ui.config` Maven module primarily contain in an AEMaaCS project structure?",
+        "options": {
+            "a": "HTML Templates and HTL scripts.",
+            "b": "Mutable content and folder structures (e.g., editable templates).",
+            "c": "OSGi configurations (`.cfg.json` files).",
+            "d": "Java business logic (Sling Models, Services)."
+        },
+        "correctAnswer": "* c) OSGi configurations (`.cfg.json` files).",
+        "explanation": "* This reiterates that `ui.config` is solely for **OSGi configurations**."
+    },
+    {
+        "number": "18",
+        "question": "In the context of AEMaaCS, what is the key design philosophy known as 'immutable content'?",
+        "options": {
+            "a": "Content that can never be modified by authors.",
+            "b": "Code and configurations stored under `/apps` that cannot be changed after deployment.",
+            "c": "Content that is cached permanently on the Dispatcher.",
+            "d": "User-generated content stored in the JCR."
+        },
+        "correctAnswer": "* b) Code and configurations stored under `/apps` that cannot be changed after deployment.",
+        "explanation": "* **Immutable content** refers to the deployed code/config under `/apps` that cannot be modified at runtime."
+    },
+    {
+        "number": "19",
+        "question": "Which AEMaaCS specific file is used to define the allowed paths that can be written to by applications at runtime?",
+        "options": {
+            "a": "`filter.xml`",
+            "b": "`repoinit.txt`",
+            "c": "`config.yaml`",
+            "d": "`content.xml`"
+        },
+        "correctAnswer": "* b) `repoinit.txt`",
+        "explanation": "* The **`repoinit.txt`** file is used to create system users and grant them the necessary Access Control Lists (ACLs) to write to specific paths (permissions) at runtime."
+    },
+    {
+        "number": "20",
+        "question": "In the Dispatcher configuration, what does the `/allowAuthorized \"1\"` directive primarily control?",
+        "options": {
+            "a": "Whether users can log in to the AEM author environment.",
+            "b": "Whether pages requested by authenticated users are served from the Dispatcher cache.",
+            "c": "Whether the Dispatcher can handle POST requests.",
+            "d": "Whether the Dispatcher is allowed to serve content from the `/content` path."
+        },
+        "correctAnswer": "* b) Whether pages requested by authenticated users are served from the Dispatcher cache.",
+        "explanation": "* The directive specifically controls caching behavior for **authenticated requests**, allowing them to be served from the Dispatcher cache."
+    },
+    {
+        "number": "21",
+        "question": "When a deployment occurs via Cloud Manager, which service is *not* allowed to be stopped manually or through code?",
+        "options": {
+            "a": "The OSGi Framework",
+            "b": "The `org.apache.sling.api.resource.ResourceResolverFactory`",
+            "c": "The Apache Felix Web Console",
+            "d": "All AEM OSGi bundles/services must be robust enough to handle restarts (rolling updates)."
+        },
+        "correctAnswer": "* d) All AEM OSGi bundles/services must be robust enough to handle restarts (rolling updates).",
+        "explanation": "* Due to the **Rolling Updates** deployment model, custom services must be stateless and designed to handle dynamic restarts without causing any downtime or service interruption."
+    },
+    {
+        "number": "22",
+        "question": "What is the recommended maximum TTL (Time-To-Live) for cached assets and pages in the Dispatcher configuration for AEMaaCS?",
+        "options": {
+            "a": "1 day",
+            "b": "1 hour",
+            "c": "1 month",
+            "d": "1 day (A longer TTL is best practice, relying on invalidation rather than expiration for fresh content)."
+        },
+        "correctAnswer": "* d) 1 day (A longer TTL is best practice, relying on invalidation rather than expiration for fresh content).",
+        "explanation": "* **1 day** is the recommended maximum TTL as a fallback for invalidation mechanisms."
+    },
+    {
+        "number": "23",
+        "question": "In AEMaaCS, how are custom index definitions for Oak (e.g., for custom queries) deployed?",
+        "options": {
+            "a": "Via the JCR Package Manager on the Author instance.",
+            "b": "They must be included in the `ui.apps` package under `/oak:index`.",
+            "c": "They must be included in the `ui.content` package under `/oak:index`.",
+            "d": "They are created and managed automatically by AEM."
+        },
+        "correctAnswer": "* b) They must be included in the `ui.apps` package under `/oak:index`.",
+        "explanation": "* Oak index definitions are immutable and must be deployed with the code in the **`ui.apps`** module under `/oak:index`."
+    },
+    {
+        "number": "24",
+        "question": "Which annotation is used in a Sling Model to inject an OSGi service?",
+        "options": {
+            "a": "`@Inject` (with dependency set)",
+            "b": "`@Reference`",
+            "c": "`@OSGiService`",
+            "d": "`@Self`"
+        },
+        "correctAnswer": "* c) `@OSGiService`",
+        "explanation": "* The **`@OSGiService`** annotation is the explicit and correct way to inject a registered OSGi service instance into a field within a Sling Model."
+    },
+    {
+        "number": "25",
+        "question": "Which object is the recommended adapter class to pass to the `@Model` annotation to access JCR properties and child resources of a component instance?",
+        "options": {
+            "a": "`SlingHttpServletRequest.class`",
+            "b": "`Page.class`",
+            "c": "`Resource.class`",
+            "d": "`PageManager.class`"
+        },
+        "correctAnswer": "* c) `Resource.class`",
+        "explanation": "* The component's properties and child nodes are part of the JCR node, which is represented by the **`Resource`** object in Sling. Adapting from `Resource.class` provides access to component data."
+    },
+    {
+        "number": "26",
+        "question": "When injecting a field in a Sling Model, which injection strategy ensures that injection will not fail even if the dependency is missing?",
+        "options": {
+            "a": "`REQUIRED` (Default)",
+            "b": "`FIELD`",
+            "c": "`OPTIONAL`",
+            "d": "`AUTO`"
+        },
+        "correctAnswer": "* c) `OPTIONAL`",
+        "explanation": "* Setting the injection strategy to **`OPTIONAL`** ensures that if the dependency is missing, the model instantiates successfully, and the field is simply set to `null`."
+    },
+    {
+        "number": "27",
+        "question": "What is the standard and recommended way to write unit tests for Sling Models and OSGi Services in AEM projects?",
+        "options": {
+            "a": "Integration Tests using an AEM instance.",
+            "b": "Unit Tests using AEM Mocks (`io.wcm.testing.aem-mocks`).",
+            "c": "Functional Tests using Selenium.",
+            "d": "Code coverage analysis only."
+        },
+        "correctAnswer": "* b) Unit Tests using AEM Mocks (`io.wcm.testing.aem-mocks`).",
+        "explanation": "* **AEM Mocks** is the de facto standard framework for setting up an isolated, mocked environment to run unit tests against Sling Models and OSGi services quickly and efficiently."
+    },
+    {
+        "number": "28",
+        "question": "Which annotation is used to execute a method immediately after all injections have been completed in a Sling Model?",
+        "options": {
+            "a": "`@Init`",
+            "b": "`@PostConstruct`",
+            "c": "`@Ready`",
+            "d": "`@Inject`"
+        },
+        "correctAnswer": "* b) `@PostConstruct`",
+        "explanation": "* The **`@PostConstruct`** annotation marks a method that is executed by the Sling Model framework once the object is fully instantiated and all dependency injections are complete."
+    },
+    {
+        "number": "29",
+        "question": "In an OSGi service, which method must be used to safely obtain a `ResourceResolver` from the `ResourceResolverFactory` to ensure proper resource management?",
+        "options": {
+            "a": "`getResourceResolver(null)`",
+            "b": "<pre><code>`getServiceResourceResolver(Map&lt;String, Object&gt; authenticationInfo)`</code></pre>",
+            "c": "`getAdministrativeResourceResolver()` (Deprecated)",
+            "d": "`getResourceResolver(Session session)`"
+        },
+        "correctAnswer": "* b) `getServiceResourceResolver(Map<String, Object> authenticationInfo)`",
+        "explanation": "* **`getServiceResourceResolver()`** is the secure, recommended method that requires an authenticated mapping (Service User) and adheres to the principle of least privilege."
+    },
+    {
+        "number": "30",
+        "question": "What is the purpose of the `service.ranking` property in an OSGi service component definition?",
+        "options": {
+            "a": "Defines the service's priority for loading bundles.",
+            "b": "Defines the service's priority relative to other services implementing the same interface.",
+            "c": "Defines the component's visibility in the OSGi console.",
+            "d": "Defines the thread priority for the service."
+        },
+        "correctAnswer": "* b) Defines the service's priority relative to other services implementing the same interface.",
+        "explanation": "* When multiple OSGi components implement the same interface, **`service.ranking`** (a higher number means a higher priority) determines which service instance is returned when a consumer requests the service."
+    },
+    {
+        "number": "31",
+        "question": "To ensure a Java class is registered as a component, which annotation must be used?",
+        "options": {
+            "a": "`@SlingServlet`",
+            "b": "`@Model`",
+            "c": "`@Component`",
+            "d": "`@Service`"
+        },
+        "correctAnswer": "* c) `@Component`",
+        "explanation": "* The **`@Component`** annotation is the fundamental OSGi annotation that tells the framework to manage the class as a component and its lifecycle."
+    },
+    {
+        "number": "32",
+        "question": "In which Maven module should the Java business logic (Sling Models, Services, etc.) reside in a standard AEM project?",
+        "options": {
+            "a": "`ui.apps`",
+            "b": "`core`",
+            "c": "`ui.content`",
+            "d": "`launcher`"
+        },
+        "correctAnswer": "* b) `core`",
+        "explanation": "* The **`core`** module is the dedicated location for all Java code, including OSGi services, Sling Models, and backend logic."
+    },
+    {
+        "number": "33",
+        "question": "When adapting a `SlingHttpServletRequest` to a Sling Model, how can you inject an attribute set on the request object (e.g., using `request.\nsetAttribute()` in a pre-processor)?",
+        "options": {
+            "a": "`@ValueMapValue`",
+            "b": "`@RequestAttribute`",
+            "c": "`@ScriptVariable`",
+            "d": "`@Self`"
+        },
+        "correctAnswer": "* b) `@RequestAttribute`",
+        "explanation": "* The **`@RequestAttribute`** annotation is used to inject values that were previously set onto the `SlingHttpServletRequest` object using its `setAttribute()` method."
+    },
+    {
+        "number": "34",
+        "question": "Which OSGi service property is used to register a servlet based on the resource type of an AEM component?",
+        "options": {
+            "a": "`sling.servlet.paths`",
+            "b": "`sling.servlet.resourceTypes`",
+            "c": "`sling.servlet.extensions`",
+            "d": "`sling.servlet.selectors`"
+        },
+        "correctAnswer": "* b) `sling.servlet.resourceTypes`",
+        "explanation": "* **`sling.servlet.resourceTypes`** maps the servlet to a specific component type. When a request hits a resource of that type, the servlet can handle the request."
+    },
+    {
+        "number": "35",
+        "question": "What is the term for the mechanism in Sling that allows a resource to be converted into a different object type, such as a custom Sling Model?",
+        "options": {
+            "a": "JCR API",
+            "b": "The JCR Query Manager",
+            "c": "The Sling Adapter Factory",
+            "d": "The Resource Provider"
+        },
+        "correctAnswer": "* c) The Sling Adapter Factory",
+        "explanation": "* The **Sling Adapter Factory** is the core framework component that enables the conversion (`adaptTo()`) of one object (like a `Resource` or `Request`) into another (like a `Sling Model`)."
+    },
+    {
+        "number": "36",
+        "question": "Which of the following JCR concepts defines the available properties and their types for a given node (like a component's dialog data)?",
+        "options": {
+            "a": "Mixins",
+            "b": "ACLs",
+            "c": "Node Types (e.g., `cq:Page`, `nt:unstructured`)",
+            "d": "Workflows"
+        },
+        "correctAnswer": "* c) Node Types (e.g., `cq:Page`, `nt:unstructured`)",
+        "explanation": "* **Node Types** define the structure, allowed child nodes, and required/optional properties of a JCR node, acting as a schema for content storage."
+    },
+    {
+        "number": "37",
+        "question": "What is the primary risk of using an Administrative Resource Resolver (now deprecated) instead of a Service User?",
+        "options": {
+            "a": "Performance degradation.",
+            "b": "Security vulnerability due to having unnecessary global read/write access.",
+            "c": "Compatibility issues with HTL.",
+            "d": "Cache invalidation problems."
+        },
+        "correctAnswer": "* b) Security vulnerability due to having unnecessary global read/write access.",
+        "explanation": "* The Administrative Resolver provided **unrestricted, global access** to the entire repository. **Service Users** adhere to the principle of least privilege, improving security."
+    },
+    {
+        "number": "38",
+        "question": "To programmatically retrieve a service resource resolver, what is required besides the `ResourceResolverFactory`?",
+        "options": {
+            "a": "An active JCR Session.",
+            "b": "The path to the user.",
+            "c": "A Service User Mapping (defined via OSGi config for the bundle).",
+            "d": "A system token."
+        },
+        "correctAnswer": "* c) A Service User Mapping (defined via OSGi config for the bundle).",
+        "explanation": "* A **Service User Mapping** is an OSGi configuration that links the symbolic name of the code bundle to a system user defined in the JCR, allowing the `ResourceResolverFactory` to resolve the service user's credentials."
+    },
+    {
+        "number": "39",
+        "question": "Which annotation is the recommended and cleaner approach to inject a JCR property value from the current resource's `ValueMap` into a Sling Model field?",
+        "options": {
+            "a": "`@Inject`",
+            "b": "`@ScriptVariable`",
+            "c": "`@ValueMapValue`",
+            "d": "`@Self`"
+        },
+        "correctAnswer": "* c) `@ValueMapValue`",
+        "explanation": "* The **`@ValueMapValue`** annotation is specifically designed to inject properties from the current resource's `ValueMap` (the component's saved dialog data), handling type conversion and property name mapping efficiently."
+    },
+    {
+        "number": "40",
+        "question": "How should a developer register a Java class as an OSGi Service that is available for injection into other services or Sling Models?",
+        "options": {
+            "a": "Use the `@SlingServlet` annotation.",
+            "b": "Implement `SlingModel.class`.",
+            "c": "Use the `@Component(service = MyService.class)` annotation.",
+            "d": "Extend `AbstractComponent`."
+        },
+        "correctAnswer": "* c) Use the `@Component(service = MyService.class)` annotation.",
+        "explanation": "* The **`service`** attribute in the `@Component` annotation is used to declare which interface(s) the component provides as a service, making it discoverable and injectable by other components."
+    },
+    {
+        "number": "41",
+        "question": "What is the correct scope to use in a Sling Model annotation (`@Model`) to ensure the model is bound to the request lifecycle and not cached globally?",
+        "options": {
+            "a": "`via = Resource.class`",
+            "b": "`adaptables = Resource.class`",
+            "c": "`defaultInjectionStrategy = Optional.class`",
+            "d": "`adaptables = SlingHttpServletRequest.class`"
+        },
+        "correctAnswer": "* d) `adaptables = SlingHttpServletRequest.class`",
+        "explanation": "* When the model is adapted from the **`SlingHttpServletRequest`**, its lifecycle is bound to the duration of the request, preventing it from being accidentally cached as a resource property."
+    },
+    {
+        "number": "42",
+        "question": "To retrieve an editable property of a component from an associated Sling Model, which object should the Sling Model typically be adaptable from?",
+        "options": {
+            "a": "`Session`",
+            "b": "`PageManager`",
+            "c": "`Resource`",
+            "d": "`Page`"
+        },
+        "correctAnswer": "* c) `Resource`",
+        "explanation": "* Component properties are stored as JCR properties on the **`Resource`** node."
+    },
+    {
+        "number": "43",
+        "question": "What is the primary difference between a `SlingServlet` registered by `resourceType` and one registered by `paths`?",
+        "options": {
+            "a": "`resourceType` servlets handle requests for specific AEM components; `paths` servlets handle generic requests to a URL.",
+            "b": "`resourceType` servlets are always GET requests; `paths` servlets are always POST requests.",
+            "c": "`paths` servlets are faster; `resourceType` servlets are more secure.",
+            "d": "There is no functional difference."
+        },
+        "correctAnswer": "* a) `resourceType` servlets handle requests for specific AEM components; `paths` servlets handle generic requests to a URL.",
+        "explanation": "* A **`resourceType`**-bound servlet is contextual to an AEM component instance, while a **`paths`**-bound servlet is a simple, generic endpoint mapping directly to a URL path."
+    },
+    {
+        "number": "44",
+        "question": "Which HTL display context is applied by default to variables and expressions, ensuring basic HTML escaping of characters like `<`, `>`, and `&`?",
+        "options": {
+            "a": "`context='html'`",
+            "b": "`context='uri'`",
+            "c": "`context='text'`",
+            "d": "`context='unsafe'`"
+        },
+        "correctAnswer": "* c) `context='text'`",
+        "explanation": "* The default context in HTL is **`text`**, which automatically escapes characters like `<`, `>`, and `&` to prevent simple Cross-Site Scripting (XSS) attacks."
+    },
+    {
+        "number": "45",
+        "question": "How do you instantiate a Sling Model named `MyModel` for use within an HTL script?",
+        "options": {
+            "a": "<pre><code>`&lt;div data-sly-call.model=&quot;MyModel&quot;&gt;...&lt;/div&gt;`</code></pre>",
+            "b": "<pre><code>`&lt;div data-sly-get.model=&quot;MyModel&quot;&gt;...&lt;/div&gt;`</code></pre>",
+            "c": "<pre><code>`&lt;div data-sly-use.model=&quot;MyModel&quot;&gt;...&lt;/div&gt;`</code></pre>",
+            "d": "<pre><code>`&lt;div data-sly-import.model=&quot;MyModel&quot;&gt;...&lt;/div&gt;`</code></pre>"
+        },
+        "correctAnswer": "* c) `<div data-sly-use.model=\"MyModel\">...</div>`",
+        "explanation": "* The **`data-sly-use`** block statement is used to instantiate helper objects, including Sling Models (by providing the fully qualified class name), and assigns the instance to a variable (`model`)."
+    },
+    {
+        "number": "46",
+        "question": "What is the primary block statement used to iterate over a list or collection in HTL?",
+        "options": {
+            "a": "`data-sly-repeat`",
+            "b": "`data-sly-list`",
+            "c": "`data-sly-each`",
+            "d": "`data-sly-loop`"
+        },
+        "correctAnswer": "* b) `data-sly-list`",
+        "explanation": "* **`data-sly-list`** is the correct and standard HTL statement for iterating over lists and arrays, providing access to iteration status properties like `index` and `count` via the `item` variable."
+    },
+    {
+        "number": "47",
+        "question": "What is the effect of using `data-sly-unwrap` on a container HTML element in HTL?",
+        "options": {
+            "a": "It hides the content if the current author is an admin.",
+            "b": "It prevents the element's content from being rendered.",
+            "c": "It removes the surrounding host element from the rendered output.",
+            "d": "It ensures the element is rendered only in the author environment."
+        },
+        "correctAnswer": "* c) It removes the surrounding host element from the rendered output.",
+        "explanation": "* **`data-sly-unwrap`** instructs HTL to skip rendering the host HTML tag on which it is placed, while still processing and rendering all of its contents/children."
+    },
+    {
+        "number": "48",
+        "question": "Which HTL variable provides access to the request object for getting parameters, headers, or setting attributes?",
+        "options": {
+            "a": "`properties`",
+            "b": "`resource`",
+            "c": "`currentPage`",
+            "d": "`request`"
+        },
+        "correctAnswer": "* d) `request`",
+        "explanation": "* The **`request`** variable is one of the globally available objects in HTL, representing the current `SlingHttpServletRequest` object."
+    },
+    {
+        "number": "49",
+        "question": "How should a developer include the HTL script of another component (`/apps/my-project/components/child`) within the current component's script, rendering the child component using the *current resource*?",
+        "options": {
+            "a": "<pre><code>`&lt;sly data-sly-call.model=&quot;MyModel&quot;&gt;...&lt;/sly&gt;`</code></pre>",
+            "b": "<pre><code>`&lt;sly data-sly-resource=&#039;child-resource-name&#039;&gt;&lt;/sly&gt;` (using the name of the child node)</code></pre>",
+            "c": "<pre><code>`&lt;sly data-sly-call=&#039;child&#039;&gt;&lt;/sly&gt;`</code></pre>",
+            "d": "<pre><code>`&lt;sly data-sly-import.model=&quot;MyModel&quot;&gt;...&lt;/sly&gt;`</code></pre>"
+        },
+        "correctAnswer": "* b) `<sly data-sly-resource='child-resource-name'></sly>` (using the name of the child node)",
+        "explanation": "* The **`data-sly-resource`** statement includes a resource (child, sibling, or arbitrary path) and processes it using the rendering script associated with that resource's `sling:resourceType`. This is the mechanism for component inclusion."
+    },
+    {
+        "number": "50",
+        "question": "What is the purpose of setting the `allowProxy` property to `true` on a client library (`cq:ClientLibraryFolder`)?",
+        "options": {
+            "a": "To allow the library to be served from the `/etc/clientlibs` secure path.",
+            "b": "To allow the library to be served from the `/etc.clientlibs/` proxy path, enabling the Dispatcher to cache it.",
+            "c": "To enable CORS.",
+            "d": "To allow the content to be bundled."
+        },
+        "correctAnswer": "* b) To allow the library to be served from the `/etc.clientlibs/` proxy path, enabling the Dispatcher to cache it.",
+        "explanation": "* The **`allowProxy`** property enables the client library to be served via the `/etc.clientlibs/` path, which is a key requirement for proper caching by the Dispatcher and CDN."
+    },
+    {
+        "number": "51",
+        "question": "Which client library property is used to combine the content of multiple Client Libraries into a single aggregated file?",
+        "options": {
+            "a": "`dependencies`",
+            "b": "`embed`",
+            "c": "`categories`",
+            "d": "`proxy`"
+        },
+        "correctAnswer": "* b) `embed`",
+        "explanation": "* The **`embed`** property is used to specify other client library categories whose files should be merged directly into the output of the current client library, reducing the number of requests."
+    },
+    {
+        "number": "52",
+        "question": "To conditionally render an element in HTL, which block statement is used?",
+        "options": {
+            "a": "`data-sly-repeat`",
+            "b": "`data-sly-test` (or `data-sly-if`)",
+            "c": "`data-sly-use`",
+            "d": "`data-sly-unwrap`"
+        },
+        "correctAnswer": "* b) `data-sly-test` (or `data-sly-if`)",
+        "explanation": "* The **`data-sly-test`** (or its alias `data-sly-if`) statement is the control flow mechanism for conditional rendering. If the expression is truthy, the element and its content are rendered."
+    },
+    {
+        "number": "53",
+        "question": "When building a component for the Style System, what is the purpose of the `cq:style.xml` file?",
+        "options": {
+            "a": "It defines the component's dialog fields.",
+            "b": "It defines the component's sling models.",
+            "c": "It defines the group and options for CSS classes available to the author.",
+            "d": "It defines the allowed components inside the container."
+        },
+        "correctAnswer": "* c) It defines the group and options for CSS classes available to the author.",
+        "explanation": "* The **`cq:style.xml`** file is placed in the component's structure to define the available CSS classes that an author can select and apply to the component via the Style System."
+    },
+    {
+        "number": "54",
+        "question": "In HTL, how can you concatenate two strings, `str1` and `str2`?",
+        "options": {
+            "a": "`${str1 + str2}`",
+            "b": "`${str1 @ append=str2}`",
+            "c": "`${str1 | str2}`",
+            "d": "`${str1.concat(str2)}`"
+        },
+        "correctAnswer": "* b) `${str1 @ append=str2}`",
+        "explanation": "* HTL uses the **`@`** operator for string formatting options like prepending (`prepend`) or appending (`append`) values to a primary expression."
+    },
+    {
+        "number": "55",
+        "question": "What does the `data-sly-include` statement do in HTL?",
+        "options": {
+            "a": "Renders the target resource using its resource type.",
+            "b": "Includes the contents of a target HTML file/script.",
+            "c": "Instantiates a Sling Model.",
+            "d": "Defines a reusable block of code."
+        },
+        "correctAnswer": "* b) Includes the contents of a target HTML file/script.",
+        "explanation": "* **`data-sly-include`** simply includes the raw output of a referenced HTML/HTL file into the current output stream without altering the current rendering context."
+    },
+    {
+        "number": "56",
+        "question": "What is the primary benefit of using Client Libraries for front-end resource inclusion?",
+        "options": {
+            "a": "They only allow ES6+ JavaScript.",
+            "b": "Automatic dependency resolution and deduplication across the page.",
+            "c": "They force all assets to be served from the JCR root.",
+            "d": "They bypass the Dispatcher cache."
+        },
+        "correctAnswer": "* b) Automatic dependency resolution and deduplication across the page.",
+        "explanation": "* The AEM Client Library Manager automatically resolves dependencies and ensures that the same library category is only included once in the final page markup."
+    },
+    {
+        "number": "57",
+        "question": "Which HTL utility object is commonly used to ensure correct inclusion of client libraries based on their categories?",
+        "options": {
+            "a": "`wcm.util`",
+            "b": "`i18n`",
+            "c": "`clientLib`",
+            "d": "`xss`"
+        },
+        "correctAnswer": "* c) `clientLib`",
+        "explanation": "* The **`clientLib`** object is the utility available in HTL for including client libraries by category, which also enables versioning/fingerprinting correctly in AEMaaCS."
+    },
+    {
+        "number": "58",
+        "question": "Which HTL expression is used to access properties of the current resource, such as `jcr:title`?",
+        "options": {
+            "a": "`${resource.title}`",
+            "b": "`${properties.jcrTitle}`",
+            "c": "`${page.title}`",
+            "d": "`${component.title}`"
+        },
+        "correctAnswer": "* b) `${properties.jcrTitle}`",
+        "explanation": "* The **`properties`** variable provides access to the current resource's `ValueMap`. JCR properties are accessed using their camel-cased names (e.g., `jcr:title` becomes `jcrTitle`)."
+    },
+    {
+        "number": "59",
+        "question": "Which HTL display context should be used when outputting HTML content that was entered by an author in a Rich Text Editor (RTE) to prevent XSS attacks?",
+        "options": {
+            "a": "`context='text'`",
+            "b": "`context='html'`",
+            "c": "`context='uri'`",
+            "d": "`context='unsafe'`"
+        },
+        "correctAnswer": "* b) `context='html'`",
+        "explanation": "* The **`context='html'`** ensures the output is passed through the AEM XSS API's HTML sanitizer, which strips out dangerous scripts while preserving safe formatting tags."
+    },
+    {
+        "number": "60",
+        "question": "How can a developer include one component's HTL script (`/apps/my-project/components/content/child`) within another component's HTL script, passing the current resource to it?",
+        "options": {
+            "a": "<pre><code>`&lt;sly data-sly-include=&#039;child.html&#039;&gt;&lt;/sly&gt;`</code></pre>",
+            "b": "<pre><code>`&lt;sly data-sly-resource=&#039;child&#039;&gt;&lt;/sly&gt;` (assuming &#039;child&#039; is the name of the resource to include)</code></pre>",
+            "c": "<pre><code>`&lt;sly data-sly-include=&#039;/apps/my-project/components/content/child&#039;&gt;&lt;/sly&gt;`</code></pre>",
+            "d": "<pre><code>`&lt;sly data-sly-resource=&#039;@path=child&#039;&gt;&lt;/sly&gt;`</code></pre>"
+        },
+        "correctAnswer": "* b) `<sly data-sly-resource='child'></sly>` (assuming 'child' is the name of the resource to include)",
+        "explanation": "* **`data-sly-resource`** delegates rendering to a child resource, executing the child's component script in the process."
+    },
+    {
+        "number": "61",
+        "question": "In HTL, what is the default behavior regarding escaping/sanitization when outputting a string variable that does not contain HTML?",
+        "options": {
+            "a": "It performs no escaping (context='unsafe').",
+            "b": "<pre><code>It applies context=&#039;text&#039; and escapes characters like `&lt;`, `&gt;`, and `&amp;`.</code></pre>",
+            "c": "It applies context='html' for sanitization.",
+            "d": "It only escapes double quotes."
+        },
+        "correctAnswer": "* b) It applies context='text' and escapes characters like `<`, `>`, and `&`.",
+        "explanation": "* The default **`text`** context is secure for non-HTML strings."
+    },
+    {
+        "number": "62",
+        "question": "Which HTL expression is used to check if an object or variable (`myObject`) is *not* null or empty?",
+        "options": {
+            "a": "`${myObject}`",
+            "b": "`${myObject || 'false'}`",
+            "c": "`${myObject == true}`",
+            "d": "`${myObject}` (HTL evaluates an expression to an empty string if it is null or empty. Use `data-sly-test` or `data-sly-if` to check for presence)"
+        },
+        "correctAnswer": "* d) `${myObject}` (HTL evaluates an expression to an empty string if it is null or empty. Use `data-sly-test` or `data-sly-if` to check for presence)",
+        "explanation": "* The **`data-sly-test`** statement is the mechanism to check for presence, as it evaluates the expression's truthiness (where null/empty is falsey)."
+    },
+    {
+        "number": "63",
+        "question": "Which property on a `cq:ClientLibraryFolder` node is used to define a category name for the client library, allowing it to be included by other components or libraries?",
+        "options": {
+            "a": "`dependencies`",
+            "b": "`embed`",
+            "c": "`categories`",
+            "d": "`allowProxy`"
+        },
+        "correctAnswer": "* c) `categories`",
+        "explanation": "* The **`categories`** property assigns one or more logical names to the client library, allowing it to be referenced for inclusion, dependencies, or embedding."
+    },
+    {
+        "number": "64",
+        "question": "Which of the following is the recommended method for including all Client Libraries required for a page template in AEMaaCS?",
+        "options": {
+            "a": "<pre><code>Hardcode the `&lt;link&gt;` and `&lt;script&gt;` tags in the page component.</code></pre>",
+            "b": "Use the Core Components `ClientLib` component or the `data-sly-use.clientlib` HTL utility.",
+            "c": "Include them directly in the Dispatcher configuration.",
+            "d": "Use OSGi configurations to manage Client Library inclusion."
+        },
+        "correctAnswer": "* b) Use the Core Components `ClientLib` component or the `data-sly-use.clientlib` HTL utility.",
+        "explanation": "* Using the built-in **`clientLib` HTL utility** or the **Core Component** ensures correct URL generation with versioning (fingerprinting) and handles dependency management and deduplication automatically."
+    },
+    {
+        "number": "65",
+        "question": "A client library named `myproject.site` needs to ensure that `core.wcm.components.image.v1` is loaded first. Which property on the `myproject.site` clientlib should specify this dependency?",
+        "options": {
+            "a": "`categories`",
+            "b": "`embed`",
+            "c": "`dependencies`",
+            "d": "`required`"
+        },
+        "correctAnswer": "* c) `dependencies`",
+        "explanation": "* The **`dependencies`** property specifies one or more client library categories that must be loaded and processed by AEM **before** the current client library."
+    },
+    {
+        "number": "66",
+        "question": "When using a front-end build tool like webpack/npm in an AEM project, which file structure is typically used to integrate the compiled CSS/JS into the AEM project's Client Libraries?",
+        "options": {
+            "a": "A temporary folder that is deleted after deployment.",
+            "b": "The `ui.content` package.",
+            "c": "The `ui.apps` package, usually under `/apps/my-project/clientlibs`.",
+            "d": "The `/etc/designs` folder."
+        },
+        "correctAnswer": "* c) The `ui.apps` package, usually under `/apps/my-project/clientlibs`.",
+        "explanation": "* Client Libraries are immutable artifacts (code/configuration) and must be placed within the **`ui.apps`** module under the `/apps` path for deployment via Cloud Manager."
+    },
+    {
+        "number": "67",
+        "question": "Which HTL expression is used to ensure a component's Client Libraries are included only once on a page, even if the component is used multiple times?",
+        "options": {
+            "a": "`data-sly-repeat`",
+            "b": "`data-sly-call`",
+            "c": "`data-sly-use.clientLib`",
+            "d": "Inclusion via `cq:ClientLibraryFolder` is inherently deduplicated by AEM."
+        },
+        "correctAnswer": "* d) Inclusion via `cq:ClientLibraryFolder` is inherently deduplicated by AEM.",
+        "explanation": "* A key feature of the AEM Client Library Manager is **automatic deduplication**. Once a category is included on a page, subsequent requests for the same category are ignored."
+    },
+    {
+        "number": "68",
+        "question": "What is the recommended approach for bundling multiple Client Libraries together into a single file for improved performance?",
+        "options": {
+            "a": "Manually combine the files into a single `.js` and `.css` file.",
+            "b": "Use the `dependencies` property.",
+            "c": "Use the `embed` property on the aggregating Client Library.",
+            "d": "Use a specific OSGi configuration for Client Library bundling."
+        },
+        "correctAnswer": "* c) Use the `embed` property on the aggregating Client Library.",
+        "explanation": "* The **`embed`** property is the mechanism for aggregation, reducing the number of HTTP requests required to load the page."
+    },
+    {
+        "number": "69",
+        "question": "In AEMaaCS, how are changes to Client Libraries deployed to the dispatcher cache?",
+        "options": {
+            "a": "They are never cached by the Dispatcher.",
+            "b": "They require a manual cache flush.",
+            "c": "AEM automatically generates versioned URLs (fingerprinting) which trigger a cache update on deployment.",
+            "d": "They are only cached after the first user request."
+        },
+        "correctAnswer": "* c) AEM automatically generates versioned URLs (fingerprinting) which trigger a cache update on deployment.",
+        "explanation": "* The **fingerprinting** mechanism ensures that the cache-busting occurs automatically on deployment."
+    },
+    {
+        "number": "70",
+        "question": "What is the consequence of not setting the `allowProxy` property to `true` on a client library that is included on a page?",
+        "options": {
+            "a": "The library will be served directly from `/apps`, which can be a security risk and prevent caching by the Dispatcher.",
+            "b": "The library will not load at all.",
+            "c": "The Dispatcher will automatically compress the files.",
+            "d": "The library will only load on the Author instance."
+        },
+        "correctAnswer": "* a) The library will be served directly from `/apps`, which can be a security risk and prevent caching by the Dispatcher.",
+        "explanation": "* Without `allowProxy`, AEM attempts to serve the file from `/apps`. Standard Dispatcher configuration blocks access to `/apps` and `/libs` for security reasons, causing the asset to fail to load or bypass the necessary caching layer."
+    },
+    {
+        "number": "71",
+        "question": "Where is the primary configuration for an Editable Template (e.g., initial content, structure, allowed components) stored?",
+        "options": {
+            "a": "`/content`",
+            "b": "`/apps`",
+            "c": "`/conf`",
+            "d": "`/var`"
+        },
+        "correctAnswer": "* c) `/conf`",
+        "explanation": "* Editable Template definitions and their associated policies are stored under the **`/conf`** path, which holds configuration separate from the site's content and code."
+    },
+    {
+        "number": "72",
+        "question": "Which node name defines a component's edit dialog using Coral UI 3?",
+        "options": {
+            "a": "`dialog`",
+            "b": "`cq:dialog`",
+            "c": "`cq:design_dialog`",
+            "d": "`_cq_dialog`"
+        },
+        "correctAnswer": "* d) `_cq_dialog`",
+        "explanation": "* The standard node name for a component's configuration dialog (Coral UI 3) is **`_cq_dialog`**, which superseded the legacy dialog names."
+    },
+    {
+        "number": "73",
+        "question": "What is the main purpose of the `cq:EditConfig` node within a component's definition?",
+        "options": {
+            "a": "To define the component's dialog structure.",
+            "b": "To define the component's allowed component types.",
+            "c": "To define authoring behaviors such as listeners, drag/drop targets, and custom actions.",
+            "d": "To define the policies applied to the component."
+        },
+        "correctAnswer": "* c) To define authoring behaviors such as listeners, drag/drop targets, and custom actions.",
+        "explanation": "* The **`cq:EditConfig`** node is used to customize the component's interaction in the editor, defining aspects like drag-and-drop zones (`cq:dropTargets`), editor actions, and component listeners."
+    },
+    {
+        "number": "74",
+        "question": "To make a component a container (allowing authors to drop other components inside), which JCR property must be set on the component's node?",
+        "options": {
+            "a": "`cq:allowedParents`",
+            "b": "`cq:isContainer` = `true`",
+            "c": "`sling:resourceSuperType`",
+            "d": "`cq:virtual` = `true`"
+        },
+        "correctAnswer": "* b) `cq:isContainer` = `true`",
+        "explanation": "* Setting the boolean property **`cq:isContainer`** to `true` marks the component as a container, allowing it to accept nested components when authored."
+    },
+    {
+        "number": "75",
+        "question": "What is the recommended approach for developers to customize the HTML markup of a Core Component?",
+        "options": {
+            "a": "Directly modify the Core Component's HTL file in `/libs`.",
+            "b": "Copy the Core Component into `/apps` and modify it.",
+            "c": "Use the `sling:resourceSuperType` and override the specific HTL file (`.html`) in the component.",
+            "d": "Use the JCR Resource Resolver."
+        },
+        "correctAnswer": "* c) Use the `sling:resourceSuperType` and override the specific HTL file (`.html`) in the component.",
+        "explanation": "* This is the **delegation pattern** best practice. A custom component sets the Core Component as its **`sling:resourceSuperType`** and only provides the specific `.html` script to override the markup."
+    },
+    {
+        "number": "76",
+        "question": "Where are the *structural* policies for an Editable Template defined to enforce that a component is always present in a specific area?",
+        "options": {
+            "a": "The Template's Initial Content node (`jcr:content`).",
+            "b": "The Component Policy node (`/conf/my-site/settings/wcm/policies`).",
+            "c": "The Template's Structure node (`structure`).",
+            "d": "The Design Dialog of the component."
+        },
+        "correctAnswer": "* c) The Template's Structure node (`structure`).",
+        "explanation": "* The **`structure`** node of an Editable Template defines the *mandatory* components that cannot be deleted or moved by authors, making them part of the page's structural layout."
+    },
+    {
+        "number": "77",
+        "question": "When developing an AEM component, what node defines the component's description, group, and title for display in the Side Panel?",
+        "options": {
+            "a": "`_cq_dialog`",
+            "b": "`cq:EditConfig`",
+            "c": "The component's root `.content.xml` node (`jcr:title`, `componentGroup`)",
+            "d": "`cq:design_dialog`"
+        },
+        "correctAnswer": "* c) The component's root `.content.xml` node (`jcr:title`, `componentGroup`)",
+        "explanation": "* The component's metadata, such as its display name (`jcr:title`) and the group it belongs to (`componentGroup`), is defined on the component's root JCR node, typically represented by **`.content.xml`**."
+    },
+    {
+        "number": "78",
+        "question": "What is the main benefit of using the Core Components over custom, legacy (WCMUsePojo) components?",
+        "options": {
+            "a": "They are faster to render.",
+            "b": "They are built with AEMaaCS best practices, security, and scalability in mind, and are supported by Adobe.",
+            "c": "They automatically generate their own dialogs.",
+            "d": "They do not require Sling Models."
+        },
+        "correctAnswer": "* b) They are built with AEMaaCS best practices, security, and scalability in mind, and are supported by Adobe.",
+        "explanation": "* Core Components adhere to modern AEM development principles (HTL, Sling Models, delegation pattern, secure JCR access), making them the supported, recommended, and best-practice foundation for AEMaaCS projects."
+    },
+    {
+        "number": "79",
+        "question": "How is the dialog configuration for the Style System defined within a component's structure?",
+        "options": {
+            "a": "In the primary `_cq_dialog/.content.xml` file.",
+            "b": "In the `cq:EditConfig` node.",
+            "c": "In the `cq:design_dialog/.content.xml` node.",
+            "d": "In the `cq:ClientLibraryFolder`."
+        },
+        "correctAnswer": "* c) In the `cq:design_dialog/.content.xml` node.",
+        "explanation": "* The Style System options (defined in `cq:style.xml`) are configured via the **Design Dialog (`cq:design_dialog`)**, as these are design-time policies that affect all instances of the component on the page."
+    },
+    {
+        "number": "80",
+        "question": "What is the purpose of the `sling:resourceSuperType` property on a template's `jcr:content` node?",
+        "options": {
+            "a": "To inherit CSS styles from a base template.",
+            "b": "To inherit component-level configurations and scripts from a base component or page component.",
+            "c": "To define allowed components for the template.",
+            "d": "To define the template's initial content."
+        },
+        "correctAnswer": "* b) To inherit component-level configurations and scripts from a base component or page component.",
+        "explanation": "* The `sling:resourceSuperType` property on the page component's `jcr:content` node enables the page component to inherit its rendering logic (HTL scripts) and dialogs from a parent page component."
+    },
+    {
+        "number": "81",
+        "question": "If a component needs to be rendered differently when it is part of a Live Copy, which component feature or concept should be used?",
+        "options": {
+            "a": "`sling:resourceSuperType`",
+            "b": "The Blueprint/Live Copy Context (`com.day.cq.wcm.api.msm.LifeCycleActionManager`)",
+            "c": "`data-sly-unwrap`",
+            "d": "`cq:EditConfig` listeners"
+        },
+        "correctAnswer": "* b) The Blueprint/Live Copy Context (`com.day.cq.wcm.api.msm.LifeCycleActionManager`)",
+        "explanation": "* Developers must inspect the Multi-Site Management (MSM) context, typically via the `LifeCycleActionManager` or related APIs, to determine if the resource is a Blueprint or a Live Copy and apply context-specific logic."
+    },
+    {
+        "number": "82",
+        "question": "When defining the allowed components for an Editable Template, where is this configuration primarily set?",
+        "options": {
+            "a": "On the component itself via the `cq:allowedParents` property.",
+            "b": "In the Page Policy associated with the template.",
+            "c": "In the Dispatcher configuration.",
+            "d": "In the `ui.apps` module."
+        },
+        "correctAnswer": "* b) In the Page Policy associated with the template.",
+        "explanation": "* The list of allowed components for the main editable container(s) on a page is primarily configured within the **Policy** (or design configuration) applied to the specific Layout Container in the Editable Template."
+    },
+    {
+        "number": "83",
+        "question": "Which component property should a developer define to ensure a component has a drag/drop target for assets (e.g., images)?",
+        "options": {
+            "a": "`cq:dropZone`",
+            "b": "`cq:EditConfig` (with `cq:dropTargets`)",
+            "c": "`cq:ClientLibraryFolder`",
+            "d": "`sling:resourceType`"
+        },
+        "correctAnswer": "* b) `cq:EditConfig` (with `cq:dropTargets`)",
+        "explanation": "* **`cq:dropTargets`** is a child node of `cq:EditConfig` used to define the area (drop zone) and logic for handling the drag-and-drop of assets from the content finder onto the component."
+    },
+    {
+        "number": "84",
+        "question": "What is the standard and recommended way to extend a Core Component (e.g., the Image Component) without modifying the original component's source code?",
+        "options": {
+            "a": "Copying the Core Component's code and placing it in the project's `/apps` folder.",
+            "b": "Using the `sling:resourceSuperType` property to point to the Core Component's resource type.",
+            "c": "Overriding the Core Component's Sling Model interface.",
+            "d": "Including the Core Component's HTL file via `data-sly-include`."
+        },
+        "correctAnswer": "* b) Using the `sling:resourceSuperType` property to point to the Core Component's resource type.",
+        "explanation": "* The **delegation pattern** with **`sling:resourceSuperType`** is the standard for non-invasive extension and customization of Core Components."
+    },
+    {
+        "number": "85",
+        "question": "Which file defines the properties and UI fields for a component's dialog in the standard AEM development model (Coral UI 3)?",
+        "options": {
+            "a": "`dialog.xml` (Obsolete)",
+            "b": "`_cq_dialog/.content.xml`",
+            "c": "`_cq_component/.content.xml`",
+            "d": "`cq:design_dialog/.content.xml`"
+        },
+        "correctAnswer": "* b) `_cq_dialog/.content.xml`",
+        "explanation": "* The component dialog structure is defined in the **`_cq_dialog/.content.xml`** file."
+    },
+    {
+        "number": "86",
+        "question": "When building components for AEMaaCS, what is the best practice for handling CSS class names on the component's outer element?",
+        "options": {
+            "a": "Hardcode the class names in the component's HTL.",
+            "b": "Use the Core Component's built-in support for the `data-sly-include` statement.",
+            "c": "Use the Core Component's Style System (`cq:style.xml`) and the `data-sly-unwrap` statement.",
+            "d": "Use the Core Component's Style System and the `data-sly-include` statement."
+        },
+        "correctAnswer": "* c) Use the Core Component's Style System (`cq:style.xml`) and the `data-sly-unwrap` statement.",
+        "explanation": "* The **Style System** provides author control over CSS classes, which is often combined with **`data-sly-unwrap`** to control the rendering of the component wrapper."
+    },
+    {
+        "number": "87",
+        "question": "How should a developer prevent a component from being displayed in the side panel's components list for a specific Editable Template?",
+        "options": {
+            "a": "Remove the component's `cq:isContainer` property.",
+            "b": "Set the component's `jcr:title` property to an empty string.",
+            "c": "Configure the Allowed Components in the Editable Template's Policy or Structure.",
+            "d": "Delete the component's `_cq_dialog` node."
+        },
+        "correctAnswer": "* c) Configure the Allowed Components in the Editable Template's Policy or Structure.",
+        "explanation": "* The visibility of components for authoring is controlled by the **Allowed Components** list defined in the Page Policy or the policies applied to containers within the Editable Template structure."
+    },
+    {
+        "number": "88",
+        "question": "In the context of the Sling Resource Merger, which property is used to hide a specific node (like a field in a dialog) from a component inherited via `sling:resourceSuperType`?",
+        "options": {
+            "a": "`sling:hideChildren`",
+            "b": "`sling:hideResource`",
+            "c": "`sling:hideProperty`",
+            "d": "`sling:resourceSuperType` = `null`"
+        },
+        "correctAnswer": "* a) `sling:hideChildren`",
+        "explanation": "* **`sling:hideChildren`** is the Resource Merger directive used to suppress an inherited child node, such as a dialog field."
+    }
+]
